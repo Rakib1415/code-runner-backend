@@ -1,0 +1,14 @@
+# Dockerfile.base
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    curl wget git sudo apt-transport-https software-properties-common \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Copy but don't execute yet
+COPY install_dynamic.sh /usr/local/bin/install_dynamic.sh
+RUN chmod +x /usr/local/bin/install_dynamic.sh
+
+CMD ["/bin/bash"]
